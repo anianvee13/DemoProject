@@ -2,7 +2,7 @@
   controllerName="sfapp.controller.Main"
   xmlns:mvc="sap.ui.core.mvc"
   xmlns="sap.m">
- git
+ 
  <Toolbar>
   <Title text="Custom User Data"/>
   <ToolbarSpacer/>
