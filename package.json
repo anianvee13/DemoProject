@@ -1,0 +1,43 @@
+{
+  "name": "DemoProject",
+  "version": "1.0.0",
+  "dependencies": {
+    "@sap-cloud-sdk/connectivity": "^4",
+    "@sap-cloud-sdk/http-client": "^4.6.0",
+    "@sap-cloud-sdk/resilience": "^4",
+    "@sap/cds": "^9.9.0",
+    "@sap/xssec": "^4"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^2",
+    "@sap/cds-dk": "^9.9.0"
+  },
+  "scripts": {
+    "start": "cds-serve"
+  },
+  "private": true,
+  "cds": {
+    "requires": {
+      "cust_TestUser": {
+        "kind": "odata-v2",
+        "model": "srv/external/cust_TestUser",
+        "[hybrid]": {
+          "credentials": {
+            "destination": "SF_USER_API"
+          }
+       },
+        "[production]": {
+          "credentials": {
+            "destination": "SF_USER_API"
+          }
+        }
+      },
+      "[production]": {
+        "auth": {
+          "kind": "xsuaa",
+          "restrict_all_services": false
+        }
+      }
+    }
+  }
+}

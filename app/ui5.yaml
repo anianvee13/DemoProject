@@ -1,0 +1,16 @@
+specVersion: "3.0"
+metadata:
+  name: sfapp
+type: application
+framework:
+  name: SAPUI5
+  version: "1.120.0"
+  libraries:
+    - name: sap.m
+server:
+  customMiddleware:
+    - name: ui5-middleware-simpleproxy
+      afterMiddleware: compression
+      configuration:
+        baseUri: "https://port4004-workspaces-ws-gz8iz.us10.trial.applicationstudio.cloud.sap"
+        mountPath: "/odata"

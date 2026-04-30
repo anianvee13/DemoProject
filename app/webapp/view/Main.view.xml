@@ -1,0 +1,132 @@
+<mvc:View
+  controllerName="sfapp.controller.Main"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m">
+ git
+ <Toolbar>
+  <Title text="Custom User Data"/>
+  <ToolbarSpacer/>
+  <Button text="Create User" press="onOpenCreate"/>
+</Toolbar> 
+
+  <Table
+    id="table"
+    items="{/Users}">
+
+    <columns>
+      <Column><Text text="User ID"/></Column>
+      <Column><Text text="Username"/></Column>
+      <Column><Text text="Email"/></Column>
+      <Column><Text text="Start Date"/></Column>
+      <Column><Text text="Phone"/></Column>
+      <Column><Text text="Actions"/></Column>
+    </columns>
+ 
+    <items>
+      <ColumnListItem>
+        <cells>
+          <Text text="{externalCode}"/>
+          <Text text="{cust_username}"/>
+          <Text text="{cust_mailid}"/>
+          <Text text="{effectiveStartDate}"/>
+          <Text text="{cust_phone}"/>
+          <HBox>
+          <Button icon="sap-icon://edit" type="Emphasized" tooltip="Edit" press="onEdit" width="2rem"/>
+          <Button icon="sap-icon://delete" type="Reject" tooltip="Delete" press="onDelete" width="2rem"/>
+        </HBox>
+          <!--HBox>
+          <Button 
+              text="Edit" 
+              type="Emphasized"
+              press="onEdit" />
+
+            <Button 
+              text="Delete" 
+              type="Reject"
+              press="onDelete"
+              class="sapUiSmallMarginBegin" />
+            </HBox-->
+        </cells>
+      </ColumnListItem>
+    </items>
+
+  </Table>
+
+<!-- Dialog box to add data -->
+<Dialog id="createDialog" title="Create User">
+
+  <VBox class="sapUiSmallMargin">
+
+    <Label text="User ID"/>
+    <Input id="userIdInput" value="{createModel>/externalCode}"/>
+
+    <Label text="Start Date" />
+
+    <DatePicker
+  id="dateInput"
+  value="{createModel>/effectiveStartDate}"
+  valueFormat="yyyy-MM-dd"
+  displayFormat="dd-MM-yyyy" />
+
+    <!--Label text="Start Date (YYYY-MM-DD)"/>
+    <Input id="dateInput" value="{createModel>/effectiveStartDate}"/-->
+
+    <Label text="Username"/>
+    <Input id="usernameInput" value="{createModel>/cust_username}"/>
+
+    <!--Label text="Email"/>
+    <Input id="emailInput" value="{createModel>/cust_mailid}"/-->
+
+    <Label text="Email"/>
+    <Input id="emailInput" value="{createModel>/cust_mailid}" type="Email" liveChange="onEmailChange"/>
+
+    <Label text="Phone"/>
+    <Input id="phoneInput" value="{createModel>/cust_phone}" type="Tel" maxLength="10" liveChange="onPhoneChange"/>
+
+  </VBox>
+
+  <beginButton>
+    <Button text="Create" type="Emphasized" press="onCreate"/>
+  </beginButton>
+
+  <endButton>
+    <Button text="Cancel" press="onCancelCreate"/>
+  </endButton>
+
+</Dialog>
+  
+
+
+  <!-- Dialog box to edit data -->
+<Dialog id="editDialog" title="Edit User" draggable="true" resizable="true">
+
+  <VBox class="sapUiSmallMargin">
+    <Label text="Username"/>
+    <Input value="{editModel>/cust_userid}" editable="false"/>
+
+    <Label text="External Code"/>
+    <Input value="{editModel>/externalCode}" editable="false"/>
+
+    <Label text="Username"/>
+    <Input value="{editModel>/cust_username}"/>
+    
+    <Label text="Email"/>
+    <Input id="editEmailInput" value="{editModel>/cust_mailid}" type="Email" liveChange="onEmailChange"/>
+ 
+    <Label text="Phone"/>
+    <Input id="editPhoneInput" value="{editModel>/cust_phone}" type="Tel" liveChange="onPhoneChange"/>
+
+  </VBox>
+
+  <beginButton>
+    <Button text="Save" type="Emphasized" press="onSave"/>
+  </beginButton>
+
+  <endButton>
+    <Button text="Cancel" press="onCancel"/>
+  </endButton>
+
+</Dialog>
+
+
+</mvc:View>
